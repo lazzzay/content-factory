@@ -164,7 +164,7 @@ create trigger trg_content_wuensche_pruefen before insert or update on public.co
 -- hätten anon und authenticated sonst auch DELETE und TRUNCATE.
 -- content_wuensche: Gründer und technisches Konto lesen, tragen ein und ändern. Niemand löscht.
 alter table public.content_wuensche enable row level security;
-drop policy if exists "crm_mitglieder_content_wuensche" on public.content_wuensche;
+drop policy if exists "cf_mitglieder_content_wuensche" on public.content_wuensche;
 drop policy if exists "content_wuensche_lesen" on public.content_wuensche;
 create policy "content_wuensche_lesen" on public.content_wuensche for select to authenticated
   using ((select public.ist_mitglied(array['gruender', 'technisch'])));
@@ -182,7 +182,7 @@ grant select, insert, update on public.content_wuensche to authenticated;
 -- content_posts: Gründer und technisches Konto lesen, nur das technische Konto (Abgleich-Skript) schreibt.
 -- Niemand löscht: Das Skript blendet nur aus (aktiv = false).
 alter table public.content_posts enable row level security;
-drop policy if exists "crm_mitglieder_content_posts" on public.content_posts;
+drop policy if exists "cf_mitglieder_content_posts" on public.content_posts;
 drop policy if exists "content_posts_lesen" on public.content_posts;
 create policy "content_posts_lesen" on public.content_posts for select to authenticated
   using ((select public.ist_mitglied(array['gruender', 'technisch'])));

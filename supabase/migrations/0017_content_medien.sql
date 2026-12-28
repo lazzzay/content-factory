@@ -91,8 +91,8 @@ create trigger trg_content_wuensche_pruefen before insert or update on public.co
   for each row execute function public.content_wunsch_pruefen();
 
 alter table public.content_wuensche enable row level security;
-drop policy if exists "crm_mitglieder_content_wuensche" on public.content_wuensche;
-create policy "crm_mitglieder_content_wuensche" on public.content_wuensche for all to authenticated
+drop policy if exists "cf_mitglieder_content_wuensche" on public.content_wuensche;
+create policy "cf_mitglieder_content_wuensche" on public.content_wuensche for all to authenticated
   using ((select public.ist_mitglied()))
   with check ((select public.ist_mitglied()));
 

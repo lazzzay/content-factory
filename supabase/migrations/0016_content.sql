@@ -57,8 +57,8 @@ create trigger trg_content_posts_updated_at before update on public.content_post
 
 -- Zugriff wie bei den Cockpit-Tabellen (0011): Gründer und technisches Konto
 alter table public.content_posts enable row level security;
-drop policy if exists "crm_mitglieder_content_posts" on public.content_posts;
-create policy "crm_mitglieder_content_posts" on public.content_posts for all to authenticated
+drop policy if exists "cf_mitglieder_content_posts" on public.content_posts;
+create policy "cf_mitglieder_content_posts" on public.content_posts for all to authenticated
   using ((select public.ist_mitglied()))
   with check ((select public.ist_mitglied()));
 

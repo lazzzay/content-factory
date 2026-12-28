@@ -38,7 +38,7 @@ test('Labels und Optionen sind deutsch und vollständig', () => {
 
 test('Filter nach Marke, Format, Status und Suche', () => {
   const liste = [
-    idee({ id: 1, marke: 'brand-b', titel: 'See-Reel', hook: 'Bodensee' }),
+    idee({ id: 1, marke: 'brand-b', titel: 'See-Reel', hook: 'Produkt-Update' }),
     idee({ id: 2, marke: 'brand-c', format: 'newsletter', status: 'neu', titel: 'Gift guide', erstellt_von: 'Alex' }),
     idee({ id: 3, marke: 'brand-a', format: 'karussell', status: 'in_produktion', skript: 'Folie zwei' }),
     idee({ id: 4, marke: 'brand-b', status: 'verworfen', titel: 'Alt' }),
