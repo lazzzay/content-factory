@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Content Factory · Morgen-Freigabe</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Morgen-Freigabe">
+<meta name="theme-color" content="#F7F6F3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/cms-shell.css">
+<link rel="stylesheet" href="/cms.css">
+<link rel="stylesheet" href="/review.css">
+<script>try{if(localStorage.getItem('cf_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head><body class="cms-shell review-seite">
+<div id="login" class="loginwrap" hidden><form id="loginform" class="loginbox"><div class="mk">CF</div><div class="sub">Morgen-Freigabe · Login</div><label class="vh" for="li_email">E-Mail</label><input id="li_email" type="email" placeholder="E-Mail" autocomplete="username" required><label class="vh" for="li_pass">Passwort</label><input id="li_pass" type="password" placeholder="Passwort" autocomplete="current-password" required><button type="submit" class="tbtn accent">Anmelden</button><div id="li_err" class="lierr" role="alert"></div></form></div>
+<div id="app" hidden>
+<div class="cms-app">
+<aside class="cms-seite">
+  <a class="brand" href="/content" aria-label="CMS, Startansicht"><span class="mk">CF</span><span class="sub">CMS</span></a>
+  <nav class="cms-hauptnav" aria-label="CMS-Bereiche">
+    <a href="/review" class="on" data-bereich="review">Morgen-Freigabe</a>
+    <a href="/ideen" data-bereich="ideen">Ideen</a>
+    <a href="/content" data-bereich="content">Content</a>
+    <a href="/posting" data-bereich="posting">Publishing</a>
+    <a href="/rohmaterial" data-bereich="roh">Rohmaterial</a>
+  </nav>
+  <div class="cms-seite-fuss">
+    <span class="ich" id="ich"></span>
+    <div class="zeile">
+      <button class="tbtn mini still" id="theme" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">Darstellung</button>
+      <a class="tbtn mini still" href="/">Start</a>
+      <button class="tbtn mini still" id="logout">Abmelden</button>
+    </div>
+  </div>
+</aside>
+<div class="cms-flaeche">
+<header class="review-kopfbereich">
+  <div class="cms-kopfzeile bar">
+    <h1>Morgen-Freigabe</h1>
+    <p class="review-zaehler" id="zaehler" role="status">
+      <span class="review-zaehler-lang">Noch 0 Posts offen</span>
+      <span class="review-zaehler-kurz">0 offen</span>
+    </p>
+    <a class="review-ueberarbeitung" id="reviewUeberarbeitung" href="/content?v=ueberarbeitung" hidden></a>
+    <div class="grow"></div>
+    <button class="tbtn mini still review-neuladen" id="neuladen" type="button" aria-label="Neu laden">
+      <span class="review-neuladen-zeichen" aria-hidden="true">↻</span>
+      <span class="review-neuladen-wort">Neu laden</span>
+    </button>
+  </div>
+  <div class="review-leiste">
+    <div class="cms-marken" id="reviewMarken" role="group" aria-label="Marke"></div>
+    <button type="button" class="chip" id="skriptToggle">
+      <span class="review-skript-lang">Nur Skripte / Medien fehlen (0)</span>
+      <span class="review-skript-kurz">Skripte (0)</span>
+    </button>
+  </div>
+</header>
+<main class="review-main">
+  <p class="banner" id="banner" role="status" hidden></p>
+  <div class="review-buehne" id="buehne"></div>
+  <div class="review-aktionen" id="aktionen" hidden>
+    <button type="button" class="review-rund nein" id="btnNein" aria-label="Überarbeiten">✕</button>
+    <button type="button" class="review-rund skip" id="btnSkip" aria-label="Später">Später</button>
+    <button type="button" class="review-rund ja" id="btnJa" aria-label="Freigeben">✓</button>
+  </div>
+  <p class="review-hilfe">Wischen oder ziehen: rechts freigeben, links Feedback. Tastatur: → freigeben, ← Feedback.</p>
+</main>
+</div>
+</div>
+</div>
+<div id="sheetHinter" class="review-sheet-hinter" hidden></div>
+<aside id="sheet" class="review-sheet" hidden aria-labelledby="sheetTitel">
+  <header>
+    <h2 id="sheetTitel">Was muss verbessert werden?</h2>
+    <button type="button" class="tbtn mini still" id="sheetZu">Abbrechen</button>
+  </header>
+  <div class="review-tags" id="sheetTags" role="group" aria-label="Schnell-Feedback"></div>
+  <label class="review-frei" for="sheetText">Freitext
+    <textarea id="sheetText" maxlength="900" rows="4" placeholder="Optional: was genau anders sein soll"></textarea>
+  </label>
+  <div class="review-sheet-aktionen">
+    <button type="button" class="tbtn accent" id="sheetSenden">Zurück zur Überarbeitung</button>
+    <button type="button" class="tbtn" id="sheetOhne">Ohne Feedback zurück</button>
+  </div>
+</aside>
+<div id="licht" class="review-licht" hidden role="dialog" aria-modal="true" aria-label="Vollbild">
+  <button type="button" class="review-licht-zu" id="lichtZu" aria-label="Schließen">×</button>
+  <button type="button" class="review-licht-nav prev" data-licht="-1" aria-label="Vorherige Folie">‹</button>
+  <img id="lichtBild" alt="">
+  <button type="button" class="review-licht-nav next" data-licht="1" aria-label="Nächste Folie">›</button>
+  <span class="review-licht-zahl" id="lichtZahl" hidden></span>
+</div>
+<div class="toast review-toast" id="toast" role="status" aria-live="polite"></div>
+<div class="review-undo" id="undo" hidden>
+  <div class="review-undo-text" id="undoText">Freigegeben</div>
+  <button type="button" class="tbtn mini" id="undoKnopf">Rückgängig</button>
+  <div class="review-undo-balken" aria-hidden="true"><i id="undoBalken"></i></div>
+</div>
+<script src="/config.js"></script>
+<script>
+const CF = window.CF_CONFIG || {};
+const SB_URL = CF.supabaseUrl || '';
+const SB_ANON = CF.supabaseAnonKey || '';
+const sb = supabase.createClient(SB_URL || 'https://example.supabase.co', SB_ANON || 'public-anon-placeholder', {auth:{persistSession:true,autoRefreshToken:true}});
+window.cmsToast=function(text){const t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)};
+</script>
+<script src="/posting-logik.js"></script>
+<script src="/cms-logik.js"></script>
+<script src="/cloud-automatik-logik.js"></script>
+<script src="/review-logik.js"></script>
+<script src="/revision-logik.js"></script>
+<script src="/review.js"></script>
+</body></html>

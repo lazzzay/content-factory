@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMS · Vorschau</title>
+<link rel="stylesheet" href="/content.css">
+<link rel="stylesheet" href="/cms.css">
+<link rel="stylesheet" href="/posting.css">
+</head>
+<body class="cms-an" data-ansicht="cloud">
+<p class="cms-hinweis">Lokale Vorschau mit Beispieldaten. Keine Verbindung zu Supabase, nichts wird veröffentlicht.</p>
+<div id="login" class="loginwrap" hidden></div>
+<div id="app">
+<header id="kopf"><div class="bar"><a class="brand" href="/publisher/cms-vorschau.html"><span class="mk">CF</span><span class="sub">CMS</span></a>
+<label class="suche"><input id="q" type="search" placeholder="Suche"></label><div class="grow"></div>
+<details class="stand" id="stand"><summary><span class="punkt"></span><span id="standtext">Vorschau</span></summary><div class="standliste" id="standliste"></div></details>
+<span class="ich" id="ich">Vorschau</span></div>
+<p class="angehalten" id="angehalten" hidden></p>
+<p class="cms-hinweis" id="cmsHinweis"></p></header>
+<div class="leiste" id="cmsLeiste"><div class="cms-nav" id="cmsNav"></div><div class="grow"></div>
+<button class="tbtn" id="cmsNeuKopf">Neuer Entwurf</button><button class="tbtn" id="neuladenCms">Neu laden</button></div>
+<div id="cms"></div>
+<div id="planer" hidden>
+<div class="leiste"><div class="nav"><button class="tbtn" id="zurueck">◀</button><button class="tbtn" id="heute">Heute</button><button class="tbtn" id="weiter">▶</button></div>
+<h1 id="titel">Planer</h1><div class="grow"></div>
+<div class="ansichten" id="ansichten"><button data-a="tag">Tag</button><button data-a="woche">Woche</button><button data-a="monat">Monat</button></div>
+<button class="tbtn" id="neuladen">Neu laden</button></div>
+<div class="filter" id="filter"></div><main id="main"><p>Mac-Planer in der Vorschau ohne Live-Daten.</p></main>
+</div>
+</div>
+<aside id="detail" class="detail" hidden></aside>
+<div id="cmsSchubladeHinter" class="schublade-hinter" hidden></div>
+<aside id="cmsSchublade" class="schublade" hidden aria-label="Beitrag im Detail"></aside>
+<div class="toast" id="toast"></div>
+<script src="/posting-logik.js"></script>
+<script src="/cms-logik.js"></script>
+<script src="/cloud-automatik-logik.js"></script>
+<script>
+const store = {
+  posting_kanaele: [
+    { id: 1, schluessel: 'brand-a|instagram|brand-a', marke: 'brand-a', plattform: 'Instagram', plattform_code: 'instagram', handle: 'brand-a', url: 'https://www.instagram.com/brand-a/', quelle: '', veroeffentlichung: 'official_api', hinweis: '', aktiv: true, anschluss: 'aus', automatisch: true, bestaetigt: true },
+    { id: 2, schluessel: 'brand-b|tiktok|brand-b', marke: "brand-b", plattform: 'TikTok', plattform_code: 'tiktok', handle: 'brand-b', url: 'https://www.tiktok.com/@brand-b', quelle: '', veroeffentlichung: 'official_api', hinweis: '', aktiv: true, anschluss: 'aus', automatisch: true, bestaetigt: true },
+    { id: 3, schluessel: 'brand-c|instagram|brand-c', marke: 'brand-c', plattform: 'Instagram', plattform_code: 'instagram', handle: 'brand-c', url: 'https://www.instagram.com/brand-c/', quelle: '', veroeffentlichung: 'official_api', hinweis: '', aktiv: true, anschluss: 'aus', automatisch: true, bestaetigt: true },
+    { id: 4, schluessel: 'brand-a|substack|brand-a', marke: 'brand-a', plattform: 'Substack', plattform_code: 'substack', handle: 'brand-a', url: 'https://brand-a.substack.example/', quelle: '', veroeffentlichung: 'manual', hinweis: 'von Hand', aktiv: true, anschluss: 'aus', automatisch: false, bestaetigt: true },
+    { id: 5, schluessel: 'brand-b|snapchat|brand-b', marke: "brand-b", plattform: 'Snapchat', plattform_code: 'snapchat', handle: 'brand-b', url: 'https://www.snapchat.com/add/brand-b', quelle: '', veroeffentlichung: 'manual', hinweis: 'von Hand', aktiv: true, anschluss: 'aus', automatisch: false, bestaetigt: true },
+  ],
+  posting_beitraege: [
+    { id: 10, kanal_id: 3, marke: 'brand-c', plattform_code: 'instagram', geplant_fuer: '2026-12-21T17:00:00.000Z', status: 'entwurf', freigabe: 'offen', titel: 'Gift reel', text: 'A small gift for someone who already has everything.', medien: [], zusatz: {}, ergebnis: '', extern_id: '', pipeline: 'freigabe', format: 'Reel', sprache: 'en', qc_notiz: 'English checked', aenderung_notiz: '', gruppe: '', repost_von: null, repost_nach_tagen: null },
+    { id: 11, kanal_id: 2, marke: "brand-b", plattform_code: 'tiktok', geplant_fuer: '2026-12-22T17:00:00.000Z', status: 'entwurf', freigabe: 'offen', titel: 'Abend in Konstanz', text: 'Heute Abend in Konstanz, wir sind vor Ort.', medien: [], zusatz: {}, ergebnis: '', extern_id: '', pipeline: 'pruefung', format: 'TikTok', sprache: 'de', qc_notiz: '', aenderung_notiz: '', gruppe: '', repost_von: null, repost_nach_tagen: null },
+    { id: 12, kanal_id: 1, marke: 'brand-a', plattform_code: 'instagram', geplant_fuer: '2026-12-23T17:00:00.000Z', status: 'freigegeben', freigabe: 'freigegeben', titel: 'Build log', text: 'Kurzer Stand vom Bau.', medien: [], zusatz: { trial_reel: true, trial_graduation_strategy: 'SS_PERFORMANCE' }, ergebnis: '', extern_id: '', pipeline: 'freigabe', format: 'Reel', sprache: 'de', qc_notiz: '', aenderung_notiz: '', gruppe: '', repost_von: null, repost_nach_tagen: 90 },
+    { id: 13, kanal_id: 5, marke: "brand-b", plattform_code: 'snapchat', geplant_fuer: '2026-12-21T18:00:00.000Z', status: 'manuell', freigabe: 'freigegeben', titel: 'Abendclip', text: 'Kurz und klar.', medien: [{ art: 'video', name: 'abend.mp4', url: 'https://cdn.example.test/abend.mp4' }], zusatz: { snap_typ: 'spotlight', snap_link: 'https://brand-b.example', snap_tags: 'brand-b' }, ergebnis: '', extern_id: '', pipeline: 'geplant', format: 'Spotlight', sprache: 'de', qc_notiz: '', aenderung_notiz: '', gruppe: '', repost_von: null, repost_nach_tagen: null, konto_art: 'main', exportiert_am: null },
+    { id: 14, kanal_id: 1, marke: 'brand-a', plattform_code: 'instagram', geplant_fuer: '2026-12-24T17:00:00.000Z', status: 'entwurf', freigabe: 'offen', titel: 'Karussell Bau', text: 'Sechs Folien vom Bau.', medien: [1, 2, 3, 4, 5, 6].map((n) => ({ art: 'link', url: 'https://cdn.example.test/slide-' + n + '.jpg', name: 'slide-' + n + '.jpg' })), zusatz: {}, ergebnis: '', extern_id: '', pipeline: 'freigabe', format: 'Karussell', sprache: 'de', qc_notiz: '', aenderung_notiz: '', gruppe: '', repost_von: null, repost_nach_tagen: null },
+  ],
+  posting_aufgaben: [
+    { id: 20, beitrag_id: 12, status: 'offen', titel: 'Substack', text: 'Text zum Kopieren', medien: [], geplant_fuer: '2026-12-23T17:00:00.000Z', notiz: '' },
+    { id: 21, beitrag_id: 13, status: 'offen', titel: 'Abendclip', text: 'Kurz und klar.', medien: [{ art: 'video', name: 'abend.mp4', url: 'https://cdn.example.test/abend.mp4' }], geplant_fuer: '2026-12-21T18:00:00.000Z', notiz: '' },
+  ],
+  cloud_automatik_laeufe: [
+    { id: 1, gestartet_am: '2026-12-20T05:00:00.000Z', art: 'alles', status: 'ok', bericht: { briefe_angelegt: 4, gesendet: 0, uebersprungen: 2, fehler: 0, warnungen: ['substack: Aufgabe nach Freigabe'] } },
+  ],
+};
+function abfrage(tabelle) {
+  const q = { tabelle, filter: [], art: 'select', patch: null, neu: null };
+  const api = {
+    select() { return api; }, order() { return api; }, limit() { return api; },
+    eq(s, w) { q.filter.push([s, w]); return api; },
+    update(p) { q.art = 'update'; q.patch = p; return api; },
+    insert(n) { q.art = 'insert'; q.neu = n; return api; },
+    then(ok, fail) { try { ok(auswerten(q)); } catch (e) { fail(e); } },
+  };
+  return api;
+}
+function auswerten(q) {
+  let zeilen = (store[q.tabelle] || []).filter((z) => q.filter.every(([s, w]) => z[s] === w));
+  if (q.art === 'update') {
+    zeilen.forEach((z) => {
+      if (q.patch.freigabe === 'freigegeben') { z.freigabe = 'freigegeben'; z.status = PostingLogik.gehtAnPublisher(store.posting_kanaele.find((k) => k.id === z.kanal_id)) ? 'freigegeben' : 'manuell'; }
+      else if (q.patch.freigabe === 'abgelehnt') { z.freigabe = 'abgelehnt'; z.status = 'abgelehnt'; }
+      else Object.assign(z, q.patch);
+    });
+    return { data: zeilen, error: null };
+  }
+  if (q.art === 'insert') {
+    const neu = { id: 50 + store.posting_beitraege.length, status: 'entwurf', freigabe: 'offen', medien: [], zusatz: {}, pipeline: 'entwurf', ...q.neu };
+    store[q.tabelle].push(neu);
+    return { data: [neu], error: null };
+  }
+  return { data: zeilen, error: null };
+}
+var sb = {
+  from: abfrage,
+  auth: { getUser: async () => ({ data: { user: { id: 'vorschau' } } }) },
+  storage: { from() { return { upload: async () => ({ error: null }), createSignedUrls: async () => ({ data: [] }) }; } },
+  functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+};
+window.cmsToast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); };
+</script>
+<script src="/cms.js"></script>
+<script>document.dispatchEvent(new CustomEvent('cms-bereit'));</script>
+</body>
+</html>

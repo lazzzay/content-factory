@@ -1,0 +1,20 @@
+/* Posting-Reiter im Cockpit. Nutzt die Farben und Schriften der Seite. */
+.po-einleitung { margin: 0 0 12px; }
+.po-sub { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; gap: 2px; background: var(--panel2, #F1F0EC); padding: 3px; border-radius: 10px; margin-bottom: 12px; }
+.po-tab { background: transparent; border: 0; border-radius: 8px; padding: 7px 12px; font-size: 13px; color: var(--soft, #5C5850); cursor: pointer; }
+.po-tab.on { background: var(--panel, #fff); color: var(--ink); font-weight: 600; }
+.po-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.po-form .breit { grid-column: 1 / -1; }
+.po-text { width: 100%; min-height: 140px; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--lineS); padding: 8px; }
+.po-kopie { white-space: pre-wrap; background: var(--panel2); border: 1px solid var(--line); padding: 10px 12px; margin: 8px 0; font-family: var(--sans); }
+.po-medien { margin: 8px 0; padding-left: 18px; }
+.po-datei { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+.po-entwurf, .po-freigegeben, .po-manuell { color: var(--b); }
+.po-veroeffentlicht { color: var(--ok); }
+.po-fehlgeschlagen, .po-abgelehnt { color: var(--over); }
+.po-in_arbeit { color: var(--accent); }
+.po-snap { border-color: var(--accent); }
+@media (max-width: 800px) {
+  .po-form { grid-template-columns: 1fr; }
+  .po-sub { width: 100%; }
+}

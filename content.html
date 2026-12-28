@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Content Factory · CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/content.css">
+<link rel="stylesheet" href="/cms-shell.css">
+<link rel="stylesheet" href="/cms.css">
+<link rel="stylesheet" href="/posting.css">
+<script>try{if(localStorage.getItem('cf_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head><body class="cms-shell cms-an" data-ansicht="kalender">
+<!-- Vereinigtes CMS: /content ist Kalender und Queue, /posting ist Publishing und Kanäle.
+     Der Mac-Planer bleibt als Fallback unter „Mac-Planer (Fallback)“ und unter alten Adressen mit #a=woche. -->
+<div id="login" class="loginwrap" hidden><form id="loginform" class="loginbox"><div class="mk">CF</div><div class="sub">CMS · Login</div><label class="vh" for="li_email">E-Mail</label><input id="li_email" type="email" placeholder="E-Mail" autocomplete="username" required><label class="vh" for="li_pass">Passwort</label><input id="li_pass" type="password" placeholder="Passwort" autocomplete="current-password" required><button type="submit" class="tbtn accent">Anmelden</button><div id="li_err" class="lierr" role="alert"></div></form></div>
+<div id="app" hidden>
+<div class="cms-app">
+<aside class="cms-seite">
+  <a class="brand" href="/content" aria-label="CMS, Startansicht"><span class="mk">CF</span><span class="sub">CMS</span></a>
+  <nav class="cms-hauptnav" aria-label="CMS-Bereiche">
+    <a href="/review" data-bereich="review">Morgen-Freigabe</a>
+    <a href="/ideen" data-bereich="ideen">Ideen</a>
+    <a href="/content" data-bereich="content">Content</a>
+    <a href="/posting" data-bereich="posting">Publishing</a>
+    <a href="/rohmaterial" data-bereich="roh">Rohmaterial</a>
+  </nav>
+  <div class="cms-seite-fuss">
+    <span class="ich" id="ich"></span>
+    <div class="zeile">
+      <button class="tbtn mini still" id="theme" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">Darstellung</button>
+      <a class="tbtn mini still" href="/">Start</a>
+      <button class="tbtn mini still" id="logout">Abmelden</button>
+    </div>
+  </div>
+</aside>
+<div class="cms-flaeche">
+<header id="kopf">
+ <div class="cms-kopfzeile bar">
+  <h1 id="cmsTitel">Kalender</h1>
+  <label class="suche"><span class="vh">Suche</span><input id="q" type="search" placeholder="Suche in Beiträgen und Kanälen ( / )" autocomplete="off"></label>
+  <div class="grow"></div>
+  <details class="stand" id="stand"><summary><span class="punkt"></span><span id="standtext">Stand wird geladen</span></summary><div class="standliste" id="standliste"></div></details>
+  <details class="cms-mehr" id="cmsMehr">
+    <summary class="tbtn mini still">Mehr</summary>
+    <div class="cms-mehr-liste" id="cmsNav" role="tablist" aria-label="CMS-Ansichten"></div>
+  </details>
+  <button class="tbtn mini still" id="neuladenCms">Neu laden</button>
+  <button class="tbtn accent" id="cmsNeuKopf">+ Neu</button>
+ </div>
+ <p class="angehalten" id="angehalten" role="status" hidden></p>
+ <p class="cms-hinweis" id="cmsHinweis" role="status"></p>
+</header>
+<div class="cms-marken" id="cmsMarken" role="group" aria-label="Marke"></div>
+<div class="cms-kpis" id="cmsKpis" hidden></div>
+<div class="cms-unter leiste" id="cmsLeiste">
+  <div class="cms-tabs" id="cmsUnter" role="tablist" aria-label="Ansicht"></div>
+  <div class="grow"></div>
+</div>
+<div id="cms"></div>
+<div id="planer" hidden>
+<div class="leiste">
+  <div class="nav" role="group" aria-label="Zeitraum">
+   <button class="tbtn" id="zurueck" aria-label="Zurück">Zurück</button>
+   <button class="tbtn" id="heute">Heute</button>
+   <button class="tbtn" id="weiter" aria-label="Weiter">Weiter</button>
+  </div>
+  <h1 id="titel">Content</h1>
+  <div class="grow"></div>
+  <div class="ansichten" role="group" aria-label="Ansicht" id="ansichten">
+   <button data-a="tag">Tag</button><button data-a="woche">Woche</button><button data-a="monat">Monat</button>
+  </div>
+  <button class="tbtn" id="neuladen">Neu laden</button>
+ </div>
+<div class="filter" id="filter"></div>
+<main id="main"></main>
+</div>
+</div>
+</div>
+</div>
+<aside id="detail" class="detail" hidden aria-label="Post im Detail"></aside>
+<div id="cmsSchubladeHinter" class="schublade-hinter" hidden></div>
+<aside id="cmsSchublade" class="schublade" hidden aria-label="Beitrag im Detail"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/config.js"></script>
+<script>
+const CF = window.CF_CONFIG || {};
+const SB_URL = CF.supabaseUrl || '';
+const SB_ANON = CF.supabaseAnonKey || '';
+const sb = supabase.createClient(SB_URL || 'https://example.supabase.co', SB_ANON || 'public-anon-placeholder', {auth:{persistSession:true,autoRefreshToken:true}});
+window.cmsToast=function(text){const t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)};
+</script>
+<script src="/posting-logik.js"></script>
+<script src="/cms-logik.js"></script>
+<script src="/revision-logik.js"></script>
+<script src="/cloud-automatik-logik.js"></script>
+<script src="/content.js"></script>
+<script src="/cms.js"></script>
+</body></html>

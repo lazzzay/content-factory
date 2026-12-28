@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "buildCommand": "npm run build",
+  "rewrites": [
+    { "source": "/posten", "destination": "/content" },
+    { "source": "/posting", "destination": "/content" },
+    { "source": "/ideen", "destination": "/ideen.html" },
+    { "source": "/ideas", "destination": "/ideen.html" },
+    { "source": "/media", "destination": "/rohmaterial.html" }
+  ],
+  "crons": [
+    { "path": "/api/cloud-automatik?teil=alles", "schedule": "0 5 * * *" }
+  ],
+  "functions": {
+    "api/cloud-automatik.mjs": {
+      "includeFiles": "{cloud-automatik/**,publisher/**,cloud-automatik-logik.js,posting-logik.js}",
+      "maxDuration": 300
+    },
+    "api/rohmaterial/[id]/download.mjs": { "maxDuration": 300 },
+    "api/auth/callback.mjs": {
+      "includeFiles": "publisher/**",
+      "maxDuration": 15
+    },
+    "api/bot-media-upload.mjs": {
+      "maxDuration": 30
+    },
+    "api/bot-revisionen.mjs": {
+      "includeFiles": "revision-logik.js",
+      "maxDuration": 15
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Permissions-Policy", "value": "geolocation=(), camera=(), microphone=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.com https://*.private.blob.vercel-storage.com https://*.public.blob.vercel-storage.com https://*.blob.vercel-storage.com; frame-src https://drive.google.com; frame-ancestors 'none'; base-uri 'self'" }
+      ]
+    }
+  ]
+}

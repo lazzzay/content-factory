@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Content Factory · Ideen</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ideen">
+<meta name="theme-color" content="#F7F6F3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/cms-shell.css">
+<link rel="stylesheet" href="/ideen.css">
+<script>try{if(localStorage.getItem('cf_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head><body class="cms-shell ideen-seite">
+<div id="login" class="loginwrap" hidden><form id="loginform" class="loginbox"><div class="mk">CF</div><div class="sub">Ideen · Login</div><label class="vh" for="li_email">E-Mail</label><input id="li_email" type="email" placeholder="E-Mail" autocomplete="username" required><label class="vh" for="li_pass">Passwort</label><input id="li_pass" type="password" placeholder="Passwort" autocomplete="current-password" required><button type="submit" class="tbtn accent">Anmelden</button><div id="li_err" class="lierr" role="alert"></div></form></div>
+<div id="app" hidden>
+<div class="cms-app">
+<aside class="cms-seite">
+  <a class="brand" href="/content" aria-label="CMS, Startansicht"><span class="mk">CF</span><span class="sub">CMS</span></a>
+  <nav class="cms-hauptnav" aria-label="CMS-Bereiche">
+    <a href="/review" data-bereich="review">Morgen-Freigabe</a>
+    <a href="/ideen" class="on" data-bereich="ideen">Ideen</a>
+    <a href="/content" data-bereich="content">Content</a>
+    <a href="/posting" data-bereich="posting">Publishing</a>
+    <a href="/rohmaterial" data-bereich="roh">Rohmaterial</a>
+  </nav>
+  <div class="cms-seite-fuss">
+    <span class="ich" id="ich"></span>
+    <div class="zeile">
+      <button class="tbtn mini still" id="theme" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">Darstellung</button>
+      <a class="tbtn mini still" href="/">Start</a>
+      <button class="tbtn mini still" id="logout">Abmelden</button>
+    </div>
+  </div>
+</aside>
+<div class="cms-flaeche">
+<header class="ideen-kopf">
+  <div class="cms-kopfzeile bar">
+    <h1>Ideen</h1>
+    <p class="ideen-kpis" id="kpis" role="status">0 offen</p>
+    <div class="grow"></div>
+    <button class="tbtn mini still" id="neuladen" type="button">Neu laden</button>
+    <button class="tbtn accent" id="neuKnopf" type="button">+ Neue Idee</button>
+  </div>
+  <div class="ideen-filter">
+    <div class="cms-marken" id="marken" role="group" aria-label="Marke"></div>
+    <button type="button" class="chip" id="zumFilmen">Zum Filmen</button>
+    <label class="ideen-format">Format
+      <select id="formatFilter" aria-label="Format"></select>
+    </label>
+    <div class="ideen-status" id="statusFilter" role="group" aria-label="Status"></div>
+    <label class="suche ideen-suche"><span class="vh">Suche</span><input id="suche" type="search" placeholder="Titel, Hook, Skript, Name" autocomplete="off"></label>
+  </div>
+</header>
+<main class="ideen-main">
+  <p class="banner" id="banner" role="status" hidden></p>
+  <section class="ideen-neu" id="neuForm" hidden>
+    <h2>Neue Idee</h2>
+    <form id="ideeForm">
+      <label>Titel<input id="neuTitel" name="titel" maxlength="200" required placeholder="Worum geht das Reel?"></label>
+      <div class="ideen-neu-zeile">
+        <label>Marke<select id="neuMarke" name="marke" required></select></label>
+        <label>Format<select id="neuFormat" name="format" required></select></label>
+        <label>Priorität<select id="neuPrio" name="prioritaet"></select></label>
+      </div>
+      <label>Hook<input id="neuHook" name="hook" maxlength="500" placeholder="Erster Satz, optional"></label>
+      <label>Skript / Shotlist<textarea id="neuSkript" name="skript" rows="4" placeholder="Optional"></textarea></label>
+      <label>Quelle<input id="neuQuelle" name="quelle" type="url" placeholder="https://…"></label>
+      <div class="ideen-neu-aktionen">
+        <button type="submit" class="tbtn accent">Idee speichern</button>
+        <button type="button" class="tbtn" id="neuZu">Abbrechen</button>
+      </div>
+    </form>
+  </section>
+  <div id="liste" class="ideen-liste"></div>
+</main>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/config.js"></script>
+<script>
+const CF = window.CF_CONFIG || {};
+const SB_URL = CF.supabaseUrl || '';
+const SB_ANON = CF.supabaseAnonKey || '';
+const sb = supabase.createClient(SB_URL || 'https://example.supabase.co', SB_ANON || 'public-anon-placeholder', {auth:{persistSession:true,autoRefreshToken:true}});
+</script>
+<script src="/ideen-logik.js"></script>
+<script src="/ideen.js"></script>
+</body></html>

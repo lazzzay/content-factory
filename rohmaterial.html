@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Content Factory · Rohmaterial</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rohmaterial">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F6F3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/rohmaterial.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/vendor/vercel-blob-client.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/cms-shell.css">
+<link rel="stylesheet" href="/rohmaterial.css">
+<script>try{if(localStorage.getItem('cf_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head><body class="cms-shell">
+<div id="login" class="loginwrap" hidden><form id="loginform" class="loginbox"><div class="mk">CF</div><div class="sub">Rohmaterial · Login</div><label class="vh" for="li_email">E-Mail</label><input id="li_email" type="email" placeholder="E-Mail" autocomplete="username" required><label class="vh" for="li_pass">Passwort</label><input id="li_pass" type="password" placeholder="Passwort" autocomplete="current-password" required><button type="submit" class="tbtn accent">Anmelden</button><div id="li_err" class="lierr" role="alert"></div></form></div>
+<div id="app" hidden>
+<div class="cms-app">
+<aside class="cms-seite">
+  <a class="brand" href="/content"><span class="mk">CF</span><span class="sub">CMS</span></a>
+  <nav class="cms-hauptnav" aria-label="CMS-Bereiche">
+    <a href="/review" data-bereich="review">Morgen-Freigabe</a>
+    <a href="/ideen" data-bereich="ideen">Ideen</a>
+    <a href="/content" data-bereich="content">Content</a>
+    <a href="/posting" data-bereich="posting">Publishing</a>
+    <a href="/rohmaterial" class="on" data-bereich="roh">Rohmaterial</a>
+  </nav>
+  <div class="cms-seite-fuss">
+    <span class="ich" id="ich"></span>
+    <div class="zeile">
+      <button class="tbtn mini still" id="theme" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">Darstellung</button>
+      <a class="tbtn mini still" href="/">Start</a>
+      <button class="tbtn mini still" id="logout">Abmelden</button>
+    </div>
+  </div>
+</aside>
+<div class="cms-flaeche">
+<header>
+  <div class="cms-kopfzeile bar">
+    <h1>Rohmaterial</h1>
+    <div class="grow"></div>
+    <button class="tbtn mini still" id="neuladen" type="button">Neu laden</button>
+    <button class="tbtn accent" id="hochladen" type="button">Hochladen</button>
+  </div>
+</header>
+<div class="cms-marken" id="rohMarken" role="group" aria-label="Marke"></div>
+<main class="roh-main">
+  <p class="banner" id="banner" role="status" hidden></p>
+  <section class="drop" id="drop" hidden>
+    <input id="dateien" class="vh" type="file" accept="video/*,.mov,.mp4,.m4v,.webm" multiple>
+    <label class="tap" for="dateien" id="tap">
+      <strong>Videos auswählen</strong>
+      <span>Aus Fotos, auch mehrere auf einmal. Auf dem Rechner hierher ziehen.</span>
+    </label>
+    <label class="notizfeld">Notiz (freiwillig)
+      <input id="notiz" type="text" maxlength="2000" value="Unsortiert / Auto" placeholder="Anforderungen ans Cutter-Team. Nach dem Upload an jedem Video ergänzen oder ändern." autocomplete="off">
+    </label>
+    <p class="hint">Keine Pflichtfelder. Der Upload startet direkt. Anforderungen kannst du danach an jedem Video ändern.</p>
+  </section>
+  <section id="queueBlock" hidden>
+    <h2>Laufende Uploads</h2>
+    <div id="queue" class="queue"></div>
+  </section>
+  <section>
+    <div id="liste" class="liste"></div>
+  </section>
+</main>
+</div>
+</div>
+</div>
+<div id="rohSchubladeHinter" class="schublade-hinter" hidden></div>
+<aside id="rohSchublade" class="schublade" hidden aria-label="Video im Detail"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/config.js"></script>
+<script>
+const CF = window.CF_CONFIG || {};
+const SB_URL = CF.supabaseUrl || '';
+const SB_ANON = CF.supabaseAnonKey || '';
+const sb = supabase.createClient(SB_URL || 'https://example.supabase.co', SB_ANON || 'public-anon-placeholder', {auth:{persistSession:true,autoRefreshToken:true}});
+</script>
+<script src="/rohmaterial-logik.js"></script>
+<script src="/rohmaterial.js"></script>
+</body></html>

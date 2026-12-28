@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posten · Vorschau</title>
+<link rel="stylesheet" href="/posting.css">
+<style>
+:root{--paper:#F1EDE4;--panel:#FBFAF6;--panel2:#F6F3EC;--ink:#17140F;--soft:#5E5849;--faint:#6E6656;--line:rgba(23,20,15,.14);--lineS:rgba(23,20,15,.28);--accent:#D6402A;--ok:#2F6F4F;--over:#C0392B;--b:#8A5E10;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif;--disp:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}
+.ck{padding:16px}.ck-karte{background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin-bottom:14px}
+.ck-karte h2,.ck-karte h3{font-family:var(--disp);font-weight:600;margin:0 0 8px}
+.ck-kartenkopf{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ck-sub{color:var(--soft);font-size:12.5px}
+.ck-leiste{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.ck-feld{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.ck-feld input,.ck-feld select,.po-text{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--lineS);padding:6px 8px}
+.ck-tab-t{width:100%;border-collapse:collapse;font-size:13px}
+.ck-tab-t th,.ck-tab-t td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ck-st{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.tbtn{border:1px solid var(--lineS);background:transparent;padding:7px 12px;font:inherit;cursor:pointer}
+.tbtn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tbtn.mini{padding:4px 8px;font-size:12px}
+.hinweis{padding:10px 16px;background:#fff6d8}
+#toast{position:fixed;bottom:16px;left:16px;background:var(--ink);color:var(--paper);padding:8px 12px;opacity:0}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<p class="hinweis">Lokale Vorschau mit Beispieldaten. Es gibt keine Verbindung zu Supabase und es wird nichts veröffentlicht.</p>
+<div class="ck"><div id="ckPosten"></div></div>
+<div id="toast" role="status"></div>
+<script src="/posting-logik.js"></script>
+<script src="/posting.js"></script>
+<script>
+const store = {
+  posting_kanaele: [
+    { id: 1, schluessel: 'brand-a|instagram|brand-a-clips', marke: 'brand-a', plattform: 'Instagram', plattform_code: 'instagram', handle: 'brand-a-clips', url: 'https://www.instagram.com/brand-a-clips/', quelle: 'vorher vorhanden', veroeffentlichung: 'official_api', hinweis: 'Bestehendes Konto. Nicht abmelden und nicht umbauen.', aktiv: true, anschluss: 'aus', automatisch: true, bestaetigt: true },
+    { id: 2, schluessel: 'brand-a|xing|probe', marke: 'brand-a', plattform: 'Xing', plattform_code: 'xing', handle: 'brand-a', url: 'https://www.xing.com/profile/brand-a', quelle: 'angelegt', veroeffentlichung: 'manual', hinweis: '', aktiv: true, anschluss: 'aus', automatisch: false, bestaetigt: true },
+    { id: 3, schluessel: 'brand-c|pinterest|brand-c', marke: 'brand-c', plattform: 'Pinterest', plattform_code: 'pinterest', handle: 'brand-c', url: 'https://www.pinterest.com/brand-c/', quelle: 'angelegt', veroeffentlichung: 'official_api', hinweis: 'Status unsicher. Nicht automatisch posten, bis das Konto bestätigt ist.', aktiv: true, anschluss: 'aus', automatisch: false, bestaetigt: false },
+    { id: 4, schluessel: 'brand-b|snapchat|brand-b', marke: "brand-b", plattform: 'Snapchat', plattform_code: 'snapchat', handle: 'brand-b', url: 'https://www.snapchat.com/add/brand-b', quelle: 'angelegt', veroeffentlichung: 'manual', hinweis: '', aktiv: true, anschluss: 'aus', automatisch: false, bestaetigt: true },
+  ],
+  posting_beitraege: [
+    { id: 10, kanal_id: 2, marke: 'brand-a', plattform_code: 'xing', geplant_fuer: '2026-12-15T17:00:00.000Z', status: 'entwurf', freigabe: 'offen', titel: 'Xing-Probe', text: 'Probetext zum Kopieren', medien: [], zusatz: {}, ergebnis: '', extern_id: '' },
+    { id: 11, kanal_id: 1, marke: 'brand-a', plattform_code: 'instagram', geplant_fuer: '2026-12-15T17:00:00.000Z', status: 'entwurf', freigabe: 'offen', titel: 'Instagram-Probe', text: 'Wartet auf die Schnittstelle', medien: [], zusatz: {}, ergebnis: '', extern_id: '' },
+    { id: 12, kanal_id: 4, marke: "brand-b", plattform_code: 'snapchat', geplant_fuer: '2026-12-21T18:00:00.000Z', status: 'manuell', freigabe: 'freigegeben', titel: 'Abendclip', text: 'Kurz und klar.', medien: [{ art: 'video', name: 'abend.mp4', url: 'https://cdn.example.test/abend.mp4' }], zusatz: { snap_typ: 'spotlight', snap_link: 'https://brand-b.example' }, ergebnis: '', extern_id: '', exportiert_am: null },
+  ],
+  posting_aufgaben: [
+    { id: 21, beitrag_id: 12, status: 'offen', titel: 'Abendclip', text: 'Kurz und klar.', medien: [{ art: 'video', name: 'abend.mp4', url: 'https://cdn.example.test/abend.mp4' }], geplant_fuer: '2026-12-21T18:00:00.000Z', notiz: '' },
+  ],
+};
+function anwenden(zeile, patch) {
+  const vorher = zeile.status;
+  const k = store.posting_kanaele.find((x) => x.id === zeile.kanal_id);
+  if (patch.freigabe === 'freigegeben' && vorher === 'entwurf') {
+    zeile.freigabe = 'freigegeben';
+    if (PostingLogik.gehtAnPublisher(k)) zeile.status = 'freigegeben';
+    else {
+      zeile.status = 'manuell';
+      store.posting_aufgaben.push({ id: 100 + zeile.id, beitrag_id: zeile.id, status: 'offen', titel: zeile.titel, text: zeile.text, medien: zeile.medien || [], geplant_fuer: zeile.geplant_fuer, notiz: '' });
+    }
+    return;
+  }
+  if (patch.freigabe === 'abgelehnt') { zeile.freigabe = 'abgelehnt'; zeile.status = 'abgelehnt'; return; }
+  if (patch.freigabe === 'offen') { zeile.freigabe = 'offen'; zeile.status = 'entwurf'; return; }
+  Object.assign(zeile, patch);
+}
+function abfrage(tabelle) {
+  const q = { tabelle, filter: [], art: 'select', patch: null, neu: null };
+  const api = {
+    select() { return api; },
+    order() { return api; },
+    limit() { return api; },
+    eq(spalte, wert) { q.filter.push([spalte, wert]); return api; },
+    update(patch) { q.art = 'update'; q.patch = patch; return api; },
+    insert(neu) { q.art = 'insert'; q.neu = neu; return api; },
+    delete() { q.art = 'delete'; return api; },
+    then(loesen, scheitern) {
+      try { loesen(auswerten(q)); } catch (e) { scheitern(e); }
+    },
+  };
+  return api;
+}
+function auswerten(q) {
+  let zeilen = (store[q.tabelle] || []).filter((zeile) => q.filter.every(([spalte, wert]) => zeile[spalte] === wert));
+  if (q.art === 'update') {
+    zeilen.forEach((zeile) => anwenden(zeile, q.patch));
+    return { data: zeilen, error: null };
+  }
+  if (q.art === 'insert') {
+    const neu = { id: 50, status: 'entwurf', freigabe: 'offen', medien: [], zusatz: {}, ergebnis: '', extern_id: '', ...q.neu };
+    store[q.tabelle].push(neu);
+    return { data: [neu], error: null };
+  }
+  if (q.art === 'delete') {
+    store[q.tabelle] = store[q.tabelle].filter((zeile) => !zeilen.includes(zeile) || zeile.status !== 'entwurf');
+    return { data: null, error: null };
+  }
+  return { data: zeilen, error: null, count: zeilen.length };
+}
+var sb = {
+  from: abfrage,
+  auth: { getUser: async () => ({ data: { user: { id: 'vorschau' } } }) },
+  storage: { from() { return {
+    upload: async () => ({ error: { message: 'Vorschau ohne Speicher' } }),
+    createSignedUrl: async () => ({ data: { signedUrl: 'https://example.test/signiert' }, error: null }),
+  }; } },
+};
+function toast(m) {
+  const t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('on');
+}
+Posting.zeigen(document.getElementById('ckPosten'));
+</script>
+</body>
+</html>

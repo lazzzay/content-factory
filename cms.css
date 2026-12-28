@@ -1,0 +1,72 @@
+/* Vereinigtes CMS auf /content und /posting. Die Hülle steht in cms-shell.css. */
+body.cms-an #planer{display:none}
+body.planer-an #cms,body.planer-an .cms-hinweis,body.planer-an .cms-marken,body.planer-an #cmsUnter{display:none}
+body.cms-an #stand,body.cms-an #angehalten{display:none}
+body.planer-an #stand{display:flex}
+body.planer-an #cmsTitel{display:none}
+
+.cms-filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}
+.cms-filter .wahl select,.cms-filter input{
+  font-size:13px;padding:7px 8px;border:1px solid var(--lineS);background:var(--panel);border-radius:8px;min-height:36px;
+}
+.cms-chips{display:flex;flex-wrap:wrap;gap:4px}
+.cms-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:0 0 14px}
+.cms-kopf h1,.cms-kopf h2{margin:0;font-size:16px;font-weight:600}
+.cms-kopf p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+.cms-aktionen{display:flex;flex-wrap:wrap;gap:8px}
+.cms-notiz{font-size:13px;color:var(--soft);margin:0}
+.cms-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.cms-medien{display:flex;flex-wrap:wrap;gap:8px}
+.cms-medien img,.cms-medien video{max-width:180px;max-height:180px;background:var(--panel2);border-radius:8px}
+.cms-cloud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.cms-kachel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cms-kachel b{display:block;font-size:24px;font-weight:600}
+.cms-kachel span{color:var(--soft);font-size:13px}
+.cms-kachel.luecke{border-color:color-mix(in srgb,var(--over) 40%,var(--line))}
+.cms-lauf{display:flex;flex-direction:column;gap:8px}
+.cms-karte{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cms-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:12px;background:var(--panel2);color:var(--soft)}
+.cms-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nichts{margin:0;padding:8px 0;font-size:12px;color:var(--faint)}
+.cms-pipe{display:none}
+.po-datei{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+.cms-kanal-zeile{cursor:pointer}
+.cms-kanal-zeile:hover{background:var(--panel2)}
+.cms-thumbs .cms-mini{display:block}
+
+.cms-kpis{padding:10px 24px 0;display:flex;flex-direction:column;gap:8px}
+.cms-kpis[hidden]{display:none}
+.cms-kpi-zeile{display:flex;flex-wrap:wrap;gap:8px}
+.cms-kpi{
+  appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:12px;padding:8px 12px;min-width:108px;text-align:left;cursor:pointer;
+}
+.cms-kpi b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.cms-kpi span{color:var(--soft);font-size:12px}
+.cms-kpi:hover{border-color:var(--lineS)}
+.cms-kpi-legende{margin:0;font-size:12px;color:var(--soft)}
+.cms-kpi-marken{display:flex;flex-wrap:wrap;gap:6px}
+.cms-kpi-marke{
+  appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--soft);
+  border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;
+}
+.cms-kpi-marke.on{border-color:var(--ink);color:var(--ink)}
+.cms-revision-liste{display:flex;flex-direction:column;gap:12px}
+.cms-revision{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cms-revision h2{margin:0;font-size:16px;font-weight:600}
+.cms-revision-notiz{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cms-revision-notiz b{display:block;font-size:12px;color:var(--soft);margin-bottom:4px}
+.cms-revision-notiz p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5;color:var(--ink)}
+body.planer-an .cms-kpis{display:none}
+
+@media (max-width:1100px){
+  .cms-cloud{grid-template-columns:1fr}
+  .cms-woche{overflow-x:auto}
+}
+@media (max-width:760px){
+  .cms-kpis{padding-left:14px;padding-right:14px}
+  .cms-zeile{grid-template-columns:minmax(0,1fr) auto}
+  .roh-zeile{grid-template-columns:40px minmax(0,1fr)}
+  .roh-zeile .cms-status{grid-column:2}
+}

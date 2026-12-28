@@ -1,0 +1,54 @@
+name: Cloud Automation Dispatch
+
+on:
+  schedule:
+    - cron: '0,30 * * * *'
+  workflow_dispatch:
+    inputs:
+      teil:
+        description: 'Run part: dispatch, deckung, or alles'
+        required: false
+        type: choice
+        default: dispatch
+        options:
+          - dispatch
+          - deckung
+          - alles
+
+concurrency:
+  group: cloud-automatik-dispatch
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call cloud automation
+        env:
+          CLOUD_AUTOMATIK_TOKEN: ${{ secrets.CLOUD_AUTOMATIK_TOKEN }}
+          CONTENT_FACTORY_URL: ${{ vars.CONTENT_FACTORY_URL }}
+          TEIL: ${{ github.event.inputs.teil || 'dispatch' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUD_AUTOMATIK_TOKEN:-}" ]; then
+            echo "CLOUD_AUTOMATIK_TOKEN is missing."
+            exit 1
+          fi
+          if [ -z "${CONTENT_FACTORY_URL:-}" ]; then
+            echo "CONTENT_FACTORY_URL is missing."
+            exit 1
+          fi
+          case "${TEIL}" in
+            dispatch|deckung|alles) ;;
+            *)
+              echo "teil must be dispatch, deckung, or alles"
+              exit 1
+              ;;
+          esac
+          curl -sS --fail-with-body --max-time 320 \
+            -X POST \
+            -H "Authorization: Bearer ${CLOUD_AUTOMATIK_TOKEN}" \
+            -H "Accept: application/json" \
+            "${CONTENT_FACTORY_URL%/}/api/cloud-automatik?teil=${TEIL}"

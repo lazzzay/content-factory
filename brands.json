@@ -1,0 +1,5 @@
+[
+  { "id": "brand-a", "label": "Brand A", "sprache": "de", "spracheLabel": "Deutsch" },
+  { "id": "brand-b", "label": "Brand B", "sprache": "de", "spracheLabel": "Deutsch" },
+  { "id": "brand-c", "label": "Brand C", "sprache": "en", "spracheLabel": "English" }
+]

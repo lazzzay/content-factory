@@ -1,0 +1,12 @@
+{
+  "name": "Content Factory Raw Material",
+  "short_name": "Raw Material",
+  "start_url": "/rohmaterial",
+  "display": "standalone",
+  "background_color": "#F7F6F3",
+  "theme_color": "#F7F6F3",
+  "lang": "de",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

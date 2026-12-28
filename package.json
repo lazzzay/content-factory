@@ -1,0 +1,21 @@
+{
+  "name": "content-factory",
+  "version": "1.0.0",
+  "description": "Open-source Content Factory CMS: swipe review, ideas hub, and multi-platform posting.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test cms-logik.test.mjs cloud-automatik-logik.test.mjs cloud-automatik/db.test.mjs publisher/logik.test.mjs publisher/adapter.test.mjs publisher/zugang.test.mjs api/auth/callback.test.mjs rohmaterial-logik.test.mjs review-logik.test.mjs bot-media-upload-logik.test.mjs revision-logik.test.mjs ideen-logik.test.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.2"
+  }
+}
